@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "free-cloudflared-cycler"
+version = "0.1.0"
+description = "Automatic management of free cloudflared tunnels with health monitoring"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Digitalise.com", email = "dev@digitalise.com"}
+]
+keywords = [
+    "cloudflared",
+    "tunnel",
+    "cloudflare",
+    "trycloudflare",
+    "webhook",
+    "development",
+    "testing",
+    "ngrok-alternative"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Networking",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=4.0.0"]
+celery = ["celery>=5.0.0"]
+fastapi = ["fastapi>=0.100.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+all = [
+    "redis>=4.0.0",
+    "celery>=5.0.0",
+    "fastapi>=0.100.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/broadbrand-ai/free-cloudflared-cycler"
+Documentation = "https://github.com/broadbrand-ai/free-cloudflared-cycler#readme"
+Repository = "https://github.com/broadbrand-ai/free-cloudflared-cycler"
+"Bug Tracker" = "https://github.com/broadbrand-ai/free-cloudflared-cycler/issues"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=cloudflared_cycler --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
